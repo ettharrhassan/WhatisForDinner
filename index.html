@@ -1,0 +1,321 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="favIcon/apple-icon-76x76.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="favIcon/android-icon-192x192.png" />
+    <link rel="manifest" href="favIcon//manifest.json" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white">
+      <div class="container">
+        <div class="navbar-brand d-flex align-items-center gap-3">
+          <div class="icon">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div class="text">
+            <h1>What's For Dinner</h1>
+            <p>Your daily meal inspiration</p>
+          </div>
+        </div>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <div class="navbar-nav">
+            <a class="nav-link d-flex" href="#">
+              <i class="fa-solid fa-bookmark"></i>
+              <span class="d-block d-lg-none">Saved Recipes</span>
+            </a>
+            <a class="nav-link d-flex" href="#">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span class="d-block d-lg-none">Recent</span>
+            </a>
+            <a class="nav-link d-flex" href="#">
+              <i class="fa-solid fa-gear"></i>
+              <span class="d-block d-lg-none">Settings</span>
+            </a>
+            <a class="nav-link d-flex" href="#">
+              <img src="images/avatar-4.jpg" alt="Profile Image" />
+              <span class="d-block d-lg-none">Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="recipeCard container">
+        <div class="inner d-flex">
+          <div class="image position-relative">
+            <img
+              src="images/recipe 1.jpg"
+              id="img"
+              alt="Food Image"
+              class="w-100" />
+            <div class="rate position-absolute bg-white">
+              <i class="fa-solid fa-star"></i>
+              <span class="rateNumber" id="ratingAverage">4.5</span>
+              <span class="reviews" id="ratingReviews">(156 reviews)</span>
+            </div>
+            <div class="recipeDetails d-flex bg-white position-absolute">
+              <div class="prepTime">
+                <i
+                  class="fa-solid fa-clock"
+                  style="color: var(--secondColor)"></i>
+                <p class="title">Prep Time</p>
+                <p class="bottomDetail" id="prepTime">20 min</p>
+              </div>
+              <div class="cookTime">
+                <i class="fa-solid fa-fire-burner" style="color: #fb2c36"></i>
+                <p class="title">Cook Time</p>
+                <p class="bottomDetail" id="cookTime">35 min</p>
+              </div>
+              <div class="servings">
+                <i class="fa-solid fa-users" style="color: #2b7fff"></i>
+                <p class="title">Servings</p>
+                <p class="bottomDetail" id="servings">2 people</p>
+              </div>
+            </div>
+          </div>
+          <div class="textLeftContent">
+            <div class="headText d-flex align-items-center">
+              <div class="left">
+                <div class="coloredNotes d-flex">
+                  <span class="green" id="level">Easy</span>
+                  <span class="blue" id="country">Mediterranean</span>
+                </div>
+                <h3 id="mealName">Mediterranean Quinoa Bowl</h3>
+                <p id="mealDescription">
+                  Healthy bowl with quinoa, vegetables, and tahini dressing
+                </p>
+              </div>
+              <div class="right d-flex gap-2">
+                <a href=""><i class="fa-solid fa-bookmark"></i></a>
+                <a href=""><i class="fa-solid fa-share-nodes"></i></a>
+              </div>
+            </div>
+            <div
+              class="periodWarning d-none align-items-center p-4"
+              id="timeWarning">
+              <div
+                class="periodIcon"
+                style="color: #fb2c36; margin-right: 13px">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div class="periodNote">
+                <p class="periodDarkNote fw-semibold mb-0">
+                  Extended Preparation Time
+                </p>
+                <p class="periodBottom mb-0">
+                  This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!
+                </p>
+              </div>
+            </div>
+            <div class="recipes">
+              <div class="navsTabs container navs-tabs-body">
+                <div class="navigator">
+                  <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link active"
+                        id="ingredients"
+                        data-bs-toggle="pill"
+                        data-bs-target="#pills-ingredients"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-ingredients"
+                        aria-selected="true">
+                        <i class="fa-solid fa-list-check"></i> Ingredients
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        id="pills-instructions-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#pills-instructions"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-instructions"
+                        aria-selected="false">
+                        <i class="fa-solid fa-book-open"></i> Instructions
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        id="pills-nutrition-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#pills-nutrition"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-nutrition"
+                        aria-selected="false">
+                        <i class="fa-solid fa-chart-pie"></i> Nutrition
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link"
+                        id="pills-tips-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#pills-tips"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-tips"
+                        aria-selected="false">
+                        <i class="fa-solid fa-lightbulb"></i> Chef's Tips
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="tab-content" id="pills-tabContent">
+                    <div
+                      class="tab-pane ingredients fade show active"
+                      id="pills-ingredients"
+                      role="tabpanel"
+                      aria-labelledby="ingredients"
+                      tabindex="0">
+                      <div class="tab-scroll">
+                        <div class="ingredients-box">
+                          <ul class="ingredient-list" id="ingredientsList">
+                            <!-- <li>
+                              <span class="num-icon">1</span>
+                              <p>1 cup quinoa</p>
+                            </li> -->
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="tab-pane instructions fade"
+                      id="pills-instructions"
+                      role="tabpanel"
+                      aria-labelledby="pills-instructions-tab"
+                      tabindex="0">
+                      <div class="tab-scroll">
+                        <ol class="steps-list" id="instructions">
+                          <!-- <li>
+                            <span class="num-icon">1</span>
+                            <p>
+                              Rinse quinoa thoroughly. Cook according to package
+                              directions, usually 15 minutes.
+                            </p>
+                          </li> -->
+                        </ol>
+                      </div>
+                    </div>
+                    <div
+                      class="tab-pane nutrition fade"
+                      id="pills-nutrition"
+                      role="tabpanel"
+                      aria-labelledby="pills-nutrition-tab"
+                      tabindex="0">
+                      <div class="tab-scroll">
+                        <div class="nutrition-grid">
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-orange"
+                              ><i class="fa-solid fa-fire"></i
+                            ></span>
+                            <span class="nutrition-label">Calories</span>
+                            <span class="nutrition-value" id="calories"
+                              >480 kcal</span
+                            >
+                          </div>
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-blue"
+                              ><i class="fa-solid fa-dumbbell"></i
+                            ></span>
+                            <span class="nutrition-label">Protein</span>
+                            <span class="nutrition-value" id="protein"
+                              >18g</span
+                            >
+                          </div>
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-yellow"
+                              ><i class="fa-solid fa-wheat-awn"></i
+                            ></span>
+                            <span class="nutrition-label">Carbohydrates</span>
+                            <span class="nutrition-value" id="carbohydrates"
+                              >58g</span
+                            >
+                          </div>
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-red"
+                              ><i class="fa-solid fa-droplet"></i
+                            ></span>
+                            <span class="nutrition-label">Fat</span>
+                            <span class="nutrition-value" id="fat">20g</span>
+                          </div>
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-green"
+                              ><i class="fa-solid fa-seedling"></i
+                            ></span>
+                            <span class="nutrition-label">Fiber</span>
+                            <span class="nutrition-value" id="fiber">10g</span>
+                          </div>
+                          <div class="nutrition-item">
+                            <span class="nutrition-icon bg-pink"
+                              ><i class="fa-solid fa-cube"></i
+                            ></span>
+                            <span class="nutrition-label">Sodium</span>
+                            <span class="nutrition-value" id="sodium"
+                              >540mg</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="tab-pane tips fade"
+                      id="pills-tips"
+                      role="tabpanel"
+                      aria-labelledby="pills-tips-tab"
+                      tabindex="0">
+                      <div class="tab-scroll" id="chefsTips">
+                        <!-- <div class="tip-box">
+                          <span class="tip-icon"
+                            ><i class="fa-solid fa-check"></i
+                          ></span>
+                          <p>Rinse quinoa well to remove bitter coating</p>
+                        </div> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clickButton">
+              <button
+                class="d-flex gap-2 align-items-center btn text-white"
+                onclick="MealDisplay()">
+                <i class="fa-solid fa-rotate"></i>Try Another Recipe
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
